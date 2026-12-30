@@ -1,0 +1,20 @@
+[package]
+name = "port-sentinel"
+version = "0.1.0"
+edition = "2021"
+description = "Fast async TCP port scanner with banner grabbing and service fingerprinting"
+license = "MIT"
+repository = "https://github.com/Eng-Ali-Sewar-CYS/port-sentinel"
+keywords = ["security", "port-scanner", "network", "recon", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "io-util", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
