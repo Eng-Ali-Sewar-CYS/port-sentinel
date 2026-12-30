@@ -1,7 +1,7 @@
 # port-sentinel
 
 [![CI](https://github.com/Eng-Ali-Sewar-CYS/port-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/Eng-Ali-Sewar-CYS/port-sentinel/actions)
-![Rust](https://img.shields.io/badge/rust-1.75%2B-orange)
+![Rust](https://img.shields.io/badge/rust-stable-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 Fast asynchronous TCP port scanner written in Rust with banner grabbing, service fingerprinting and risk notes.
@@ -112,8 +112,12 @@ port-sentinel 10.10.10.5 -p top --json > scan.json
 
 ## Testing
 
+Use the current stable Rust toolchain and Python 3 (the smoke tests use local fixtures only).
+
 ```bash
-cargo test
+cargo test --locked
+cargo build --locked --release
+python3 tests/smoke.py target/release/port-sentinel
 ```
 
 9 unit tests cover port spec parsing (ranges, dedupe, invalid input, `all` = 65535 ports) and banner classification.
